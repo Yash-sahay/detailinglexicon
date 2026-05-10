@@ -11,7 +11,7 @@ export default function Header({ title, subtitle }: any) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
                 <p className="text-xs uppercase tracking-[0.25em] text-violet-400">
-                    Car Detailing Business Overview
+                    Business Overview
                 </p>
 
                 <h1 className="mt-3 text-4xl ">
