@@ -94,7 +94,7 @@ function Services() {
                                 <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.25 }} className="h-full">
                                     <Link
                                         href="/services/$slug"
-                                        params={{ slug: s.slug }}
+                                        // params={{ slug: s.slug }}
                                         className="group p-6 rounded-sm border border-border bg-surface hover:border-primary/50 hover:bg-surface-elevated transition-smooth flex flex-col h-full"
                                     >
                                         <s.icon className="w-7 h-7 text-primary mb-4" />
