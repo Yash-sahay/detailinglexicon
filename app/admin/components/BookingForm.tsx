@@ -1,0 +1,463 @@
+"use client"
+import React, { useState } from 'react'
+
+
+const BookingForm = ({  onClose }: any) => {
+        const [bookingStep, setBookingStep] = useState(1);
+    const inspectionItems = [
+        {
+            key: 'frontBumperDamage',
+            label: 'Front Bumper',
+            icon: '🚘',
+        },
+        {
+            key: 'rearBumperDamage',
+            label: 'Rear Bumper',
+            icon: '🚗',
+        },
+        {
+            key: 'leftDoorDamage',
+            label: 'Left Door',
+            icon: '🚪',
+        },
+        {
+            key: 'rightDoorDamage',
+            label: 'Right Door',
+            icon: '🚪',
+        },
+        {
+            key: 'leftHeadlightDamage',
+            label: 'Left Headlight',
+            icon: '💡',
+        },
+        {
+            key: 'rightHeadlightDamage',
+            label: 'Right Headlight',
+            icon: '💡',
+        },
+        {
+            key: 'hoodDent',
+            label: 'Hood Dent',
+            icon: '🛞',
+        },
+        {
+            key: 'roofDamage',
+            label: 'Roof Damage',
+            icon: '⬛',
+        },
+        {
+            key: 'windshieldCrack',
+            label: 'Windshield Crack',
+            icon: '🪟',
+        },
+        {
+            key: 'trunkDamage',
+            label: 'Trunk Damage',
+            icon: '📦',
+        },
+        {
+            key: 'leftMirrorDamage',
+            label: 'Left Mirror',
+            icon: '🪞',
+        },
+        {
+            key: 'rightMirrorDamage',
+            label: 'Right Mirror',
+            icon: '🪞',
+        },
+        {
+            key: 'alloyScratch',
+            label: 'Alloy Scratches',
+            icon: '⚙️',
+        },
+        {
+            key: 'tireDamage',
+            label: 'Tire Damage',
+            icon: '🛞',
+        },
+        {
+            key: 'paintSwirls',
+            label: 'Paint Swirls',
+            icon: '✨',
+        },
+        {
+            key: 'interiorDamage',
+            label: 'Interior Damage',
+            icon: '🪑',
+        },
+    ];
+
+    return (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center">
+            {/* BACKDROP */}
+            <div
+                onClick={() => onClose?.()}
+                className="absolute inset-0 bg-black/70 backdrop-blur-md"
+            />
+
+            {/* MODAL */}
+            <div className="relative z-10 h-[95vh] w-[96vw] max-w-7xl overflow-hidden rounded-[40px] border border-white/10 bg-[#070707] shadow-2xl shadow-violet-900/30">
+                {/* CLOSE BUTTON */}
+                <button
+                    onClick={() => onClose?.()}
+                    className="absolute right-6 top-6 z-50 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-black/40 text-xl text-white transition-all hover:bg-red-500/20"
+                >
+                    ✕
+                </button>
+
+                {/* SCROLLABLE CONTENT */}
+                <div className="h-full overflow-y-auto p-6 lg:p-10">
+
+                    <div className="">
+                        {/* Header */}
+                        {/* REPLACE YOUR OLD STEP INDICATOR WITH THIS PREMIUM VERSION */}
+
+                        <div className="mb-10 rounded-3xl border border-white/10 bg-[#0b0b0f]/80 p-5 backdrop-blur-xl">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <p className="text-xs uppercase tracking-[0.3em] text-violet-400">
+                                        Booking Workflow
+                                    </p>
+
+                                    <h2 className="mt-2 text-3xl">
+                                        New Vehicle Booking
+                                    </h2>
+                                </div>
+
+                                <div className="rounded-2xl border border-violet-500/20 bg-violet-500/10 px-4 py-2">
+                                    <span className="text-sm text-zinc-400">
+                                        Step
+                                    </span>
+
+                                    <h3 className="text-xl text-violet-300">
+                                        {bookingStep}/4
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div className="mt-8 flex items-center">
+                                {[
+                                    { step: 1, title: 'Customer', icon: '👤' },
+                                    { step: 2, title: 'Vehicle', icon: '🚘' },
+                                    { step: 3, title: 'Inspection', icon: '🔍' },
+                                    { step: 4, title: 'Confirm', icon: '✅' },
+                                ].map((item, index) => {
+                                    const active = bookingStep === item.step;
+                                    const completed = bookingStep > item.step;
+
+                                    return (
+                                        <React.Fragment key={item.step}>
+                                            <div className="flex items-center gap-3">
+                                                <div
+                                                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border transition-all
+                            ${active ? 'border-violet-500 bg-violet-600 text-white' : completed
+                                                            ? 'border-emerald-500 bg-emerald-500 text-white'
+                                                            : 'border-white/10 bg-white/5 text-zinc-400'
+                                                        }`}
+                                                >
+                                                    {completed ? '✓' : item.icon}
+                                                </div>
+
+                                                <div>
+                                                    <p
+                                                        className={`text-sm font-medium ${active
+                                                            ? 'text-white'
+                                                            : 'text-zinc-500'
+                                                            }`}
+                                                    >
+                                                        {item.title}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            {index !== 3 && (
+                                                <div className="mx-4 h-[2px] flex-1 bg-white/10">
+                                                    <div
+                                                        className={`h-full bg-${completed ? "emerald" : "violet"}-500 transition-all`}
+                                                        style={{
+                                                            width:
+                                                                bookingStep > item.step
+                                                                    ? '100%'
+                                                                    : '0%',
+                                                        }}
+                                                    />
+                                                </div>
+                                            )}
+                                        </React.Fragment>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        {/* STEP 1 */}
+                        {bookingStep === 1 && (
+                            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Customer Name
+                                    </label>
+
+                                    <input
+                                        placeholder="Enter customer name"
+                                        className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        placeholder="+91 9876543210"
+                                        className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        placeholder="customer@email.com"
+                                        className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Lead Source
+                                    </label>
+
+                                    <select className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500">
+                                        <option>Website</option>
+                                        <option>Instagram</option>
+                                        <option>Walk-In</option>
+                                        <option>Referral</option>
+                                    </select>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* STEP 2 */}
+                        {bookingStep === 2 && (
+                            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Vehicle Brand
+                                    </label>
+
+                                    <input
+                                        placeholder="BMW"
+                                        className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Vehicle Model
+                                    </label>
+
+                                    <input
+                                        placeholder="M4 Competition"
+                                        className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Vehicle Number
+                                    </label>
+
+                                    <input
+                                        placeholder="DL 01 AB 1234"
+                                        className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm text-zinc-400">
+                                        Service Type
+                                    </label>
+
+                                    <select className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500">
+                                        <option>Ceramic Coating</option>
+                                        <option>Paint Correction</option>
+                                        <option>PPF Installation</option>
+                                        <option>Interior Detailing</option>
+                                    </select>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* STEP 3 */}
+                        {bookingStep === 3 && (
+                            <div className="mt-10">
+                                <div className="rounded-3xl border border-white/10 bg-black/30 p-8">
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <h3 className="text-3xl ">
+                                                Vehicle Inspection
+                                            </h3>
+
+                                            <p className="mt-2 text-zinc-400">
+                                                Mark all visible damages before service.
+                                            </p>
+                                        </div>
+
+                                        <div className="rounded-2xl bg-violet-600/20 px-4 py-2 text-sm text-violet-300">
+                                            AI Inspection Ready
+                                        </div>
+                                    </div>
+
+                                    {/* Car Diagram */}
+                                    <div className="mt-10 rounded-[32px] border border-white/10 bg-gradient-to-br from-zinc-900 to-black p-10">
+                                        <div className="flex flex-col items-center">
+                                            <div className="text-center">
+                                                <p className="text-sm text-zinc-500">
+                                                    Front Side
+                                                </p>
+
+                                                <div className="mt-3 text-7xl">
+                                                    🚘
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                                                {inspectionItems.map((item) => (
+                                                    <label
+                                                        key={item.key}
+                                                        className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition-all hover:border-violet-500/40 hover:bg-violet-600/10"
+                                                    >
+                                                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black/40 text-2xl">
+                                                            {item.icon}
+                                                        </div>
+
+                                                        <div className="flex-1">
+                                                            <p className="font-medium">
+                                                                {item.label}
+                                                            </p>
+
+                                                            <p className="text-xs text-zinc-500">
+                                                                Mark if damaged
+                                                            </p>
+                                                        </div>
+
+                                                        <input
+                                                            type="checkbox"
+                                                            className="h-5 w-5 accent-violet-600"
+                                                        />
+                                                    </label>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Notes */}
+                                    <div className="mt-8">
+                                        <label className="mb-3 block text-sm text-zinc-400">
+                                            Inspection Notes
+                                        </label>
+
+                                        <textarea
+                                            rows={5}
+                                            placeholder="Write detailed vehicle inspection notes..."
+                                            className="w-full rounded-3xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* STEP 4 */}
+                        {bookingStep === 4 && (
+                            <div className="mt-10 rounded-3xl border border-white/10 bg-black/30 p-8">
+                                <h2 className="text-3xl ">
+                                    Review & Confirm
+                                </h2>
+
+                                <p className="mt-3 text-zinc-400">
+                                    Review booking details before saving.
+                                </p>
+
+                                <div className="mt-8 grid gap-5 lg:grid-cols-3">
+                                    {[
+                                        'Customer Details Completed',
+                                        'Vehicle Information Added',
+                                        'Inspection Checklist Completed',
+                                    ].map((item) => (
+                                        <div
+                                            key={item}
+                                            className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-5"
+                                        >
+                                            <div className="flex items-center gap-3">
+                                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20">
+                                                    ✅
+                                                </div>
+
+                                                <div>
+                                                    <p className="font-medium">{item}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Navigation Footer */}
+                <div className="sticky bottom-0 left-0 right-0 z-50 mt-10 border-t border-white/10 bg-[#0b0b0f]/95 backdrop-blur-xl">
+                    <div className="flex items-center justify-between p-6">
+                        {bookingStep == 4 ? <>
+                            <button
+                                // disabled={bookingStep == 1}
+                                onClick={() =>
+                                    setBookingStep((prev: any) => prev - 1)
+                                }
+                                className="rounded-2xl border border-white/10 bg-black/40 px-8 py-4 disabled:opacity-40"
+                            >
+                                Previous
+                            </button>
+                            <div>
+                                <button className="rounded-2xl mr-4 border border-white/10 bg-black/40 px-8 py-4 font-semibold hover:bg-white/10">
+                                    Generate Inspection PDF
+                                </button>
+                                <button className="rounded-2xl bg-violet-600 px-8 py-4 font-semibold shadow-lg shadow-violet-600/30 hover:bg-violet-500">
+                                    Save Booking
+                                </button>
+                            </div>
+                        </> : <>
+                            <button
+                                disabled={bookingStep === 1}
+                                onClick={() =>
+                                    setBookingStep((prev: any) => prev - 1)
+                                }
+                                className="rounded-2xl border border-white/10 bg-black/40 px-8 py-4 disabled:opacity-40"
+                            >
+                                Previous
+                            </button>
+
+                            <button
+                                disabled={bookingStep === 4}
+                                onClick={() =>
+                                    setBookingStep((prev: any) => prev + 1)
+                                }
+                                className="rounded-2xl bg-violet-600 px-8 py-4 font-semibold shadow-lg shadow-violet-600/30 disabled:opacity-40"
+                            >
+                                Next Step
+                            </button>
+                        </>}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    )
+}
+
+export default BookingForm

@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Obsidian black + electric purple */
+  --background: oklch(0.15 0.008 280);
+  --foreground: oklch(0.98 0.005 280);
+  --surface: oklch(0.19 0.012 280);
+  --surface-elevated: oklch(0.23 0.016 280);
+
+  --card: oklch(0.19 0.012 280);
+  --card-foreground: oklch(0.98 0.005 280);
+  --popover: oklch(0.19 0.012 280);
+  --popover-foreground: oklch(0.98 0.005 280);
+
+  --primary: oklch(0.66 0.22 295);
+  /* electric purple */
+  --primary-foreground: oklch(0.99 0.005 280);
+  --primary-glow: oklch(0.74 0.20 290);
+
+  --secondary: oklch(0.24 0.016 280);
+  --secondary-foreground: oklch(0.98 0.005 280);
+
+  --muted: oklch(0.22 0.012 280);
+  --muted-foreground: oklch(0.70 0.02 280);
+
+  --accent: oklch(0.66 0.22 295);
+  --accent-foreground: oklch(0.99 0.005 280);
+
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.28 0.016 280);
+  --input: oklch(0.24 0.016 280);
+  --ring: oklch(0.66 0.22 295);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.13 0.01 280) 0%, oklch(0.18 0.06 290) 55%, oklch(0.28 0.14 295) 100%);
+  --gradient-cyan: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 0 60px -12px color-mix(in oklab, var(--primary) 50%, transparent);
+  --shadow-elegant: 0 20px 60px -20px oklch(0 0 0 / 0.6);
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  cursor: pointer !important;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-gradient-cyan {
+    background: var(--gradient-cyan);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-cyan {
+    background: var(--gradient-cyan);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  @keyframes ken-burns {
+    0% {
+      transform: scale(1.05) translate3d(0, 0, 0);
+    }
+
+    100% {
+      transform: scale(1.18) translate3d(-1.5%, -1%, 0);
+    }
+  }
+
+  .animate-ken-burns {
+    animation: ken-burns 18s ease-out forwards;
+  }
+
+  @keyframes float-slow {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-float {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .animate-ken-burns,
+    .animate-float {
+      animation: none !important;
+    }
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(oklch(1 0 0 / 0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+  }
+}
