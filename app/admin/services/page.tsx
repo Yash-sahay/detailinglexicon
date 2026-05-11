@@ -1,6 +1,15 @@
-import React from 'react'
+"use client"
+import React, { useEffect } from 'react'
 import DashboardLayout from '../components/DashboardLayout';
+import { useAppDispatch, useAppSelector } from '@/app/redux/hooks';
+import { getServices } from '@/app/redux/features/service/serviceThunk';
 function Service() {
+    const serviceList = useAppSelector(state => state.service.serviceList);
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+        dispatch(getServices());
+    }, [dispatch])
     const services = [
         {
             name: 'Ceramic Coating',
@@ -29,16 +38,16 @@ function Service() {
             subtitle="Manage all scheduled detailing jobs."
         >
             <div className="mt-10 space-y-5">
-                {services.map((service) => (
+                {serviceList?.map((service: any) => (
                     <div
-                        key={service.name}
+                        key={service?.name}
                         className="rounded-3xl border border-white/10 bg-white/5 p-6"
                     >
                         <div className="flex items-center justify-between">
                             <div>
-                                <h2 className="text-2xl ">{service.name}</h2>
+                                <h2 className="text-2xl ">{service?.name}</h2>
                                 <p className="mt-2 text-zinc-400">
-                                    {service.jobs} detailing jobs completed.
+                                    {service?.jobs || 0} detailing jobs completed.
                                 </p>
                             </div>
 

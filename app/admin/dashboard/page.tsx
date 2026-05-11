@@ -1,6 +1,7 @@
 
 "use client"
 
+import { useAppSelector } from "@/app/redux/hooks";
 import DashboardLayout from "../components/DashboardLayout";
 
 const stats = [
@@ -126,10 +127,12 @@ const services = [
 ];
 
 export default function AdminDashboard() {
+    const user = useAppSelector((state: any) => state.auth.user);
+    
     return (
 
          <DashboardLayout
-              title="Dashboard"
+              title={`Welcome ${user?.name || ""}`}
               subtitle="Manage your detailing business operations, track performance, revenue, bookings, and customer insights."
             >
         <>

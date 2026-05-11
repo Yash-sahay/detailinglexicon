@@ -12,6 +12,7 @@ import Image from 'next/image';
 
 function Home() {
   return (
+    
     <SiteLayout>
       {/* Hero */}
       <section className="relative min-h-[92vh] overflow-hidden bg-gradient-hero">

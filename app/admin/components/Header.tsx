@@ -14,7 +14,7 @@ export default function Header({ title, subtitle }: any) {
                     Business Overview
                 </p>
 
-                <h1 className="mt-3 text-4xl ">
+                <h1 className="mt-3 text-4xl capitalize">
                     {title}
                 </h1>
 

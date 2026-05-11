@@ -1,5 +1,5 @@
 "use client"
-import React from 'react'
+import React, { useEffect } from 'react'
 import { SiteLayout } from '../components/SiteLayout';
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
 import { motion } from "framer-motion";
@@ -13,25 +13,35 @@ import Image from 'next/image';
 import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 import { services as specialty } from "../components/lib/services-data";
+import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import { getServices } from '../redux/features/service/serviceThunk';
 
 function Services() {
+    const serviceList = useAppSelector(state => state.service.serviceList);
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+      dispatch(getServices());
+    }, [dispatch])
+    
+
     const tiers = [
         {
             name: "Essential",
-            price: "$249",
+            price: "399",
             desc: "A meticulous wash and refresh.",
             features: ["Two-bucket hand wash", "Wheel & tire deep clean", "Sealant top-coat", "Interior vacuum & wipe-down", "Glass cleaning"],
         },
         {
             name: "Signature",
-            price: "$649",
+            price: "799",
             desc: "Our most-loved package.",
             featured: true,
             features: ["Everything in Essential", "Clay bar decontamination", "Single-stage polish", "Leather conditioning", "Engine bay dressing", "6-month sealant"],
         },
         {
             name: "Concours",
-            price: "$1,890",
+            price: "1499",
             desc: "Full restoration. Showroom finish.",
             features: ["Everything in Signature", "Multi-stage paint correction", "9H ceramic coating (5-yr)", "Wheels off detail", "Interior steam & extraction", "PPF on impact zones"],
         },
@@ -57,7 +67,7 @@ function Services() {
                                 <h3 className="font-display text-3xl tracking-wider">{t.name}</h3>
                                 <p className="text-sm text-muted-foreground mt-1">{t.desc}</p>
                                 <div className="mt-6 mb-6">
-                                    <span className="font-display text-5xl text-primary">{t.price}</span>
+                                    <span className="font-display text-5xl text-primary">₹{t.price}</span>
                                     <span className="text-muted-foreground text-sm ml-2">starting</span>
                                 </div>
                                 <ul className="space-y-3 mb-8">
@@ -81,7 +91,7 @@ function Services() {
                 <div className="mx-auto max-w-7xl">
                     <Reveal className="flex items-end justify-between mb-12 flex-wrap gap-4">
                         <div>
-                            <span className="text-xs uppercase tracking-widest text-primary">À la carte</span>
+                            <span className="text-xs uppercase tracking-widest text-primary">by Detailing Lexicon</span>
                             <h2 className="font-display text-4xl md:text-6xl mt-2">Specialty Services</h2>
                         </div>
                         <p className="text-muted-foreground max-w-md text-sm">
@@ -89,19 +99,20 @@ function Services() {
                         </p>
                     </Reveal>
                     <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" stagger={0.06}>
-                        {specialty?.map((s) => (
-                            <StaggerItem key={s.slug}>
+                        {serviceList?.map((s: any) => (
+                            <StaggerItem key={s?.id}>
                                 <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.25 }} className="h-full">
                                     <Link
                                         href="/services/$slug"
                                         // params={{ slug: s.slug }}
                                         className="group p-6 rounded-sm border border-border bg-surface hover:border-primary/50 hover:bg-surface-elevated transition-smooth flex flex-col h-full"
                                     >
-                                        <s.icon className="w-7 h-7 text-primary mb-4" />
-                                        <h3 className="font-display text-2xl tracking-wide">{s.title}</h3>
-                                        <p className="text-sm text-muted-foreground mt-2 mb-5 flex-1">{s.tagline}</p>
+                                        <div dangerouslySetInnerHTML={{ __html: s?.icon }} />
+                                        {/* {JSON.parse(JSON.stringify(s?.icon))} */}
+                                        <h3 className="font-display text-2xl tracking-wide">{s?.name}</h3>
+                                        <p className="text-sm text-muted-foreground mt-2 mb-5 flex-1">{s?.description}</p>
                                         <div className="flex items-center justify-between pt-4 border-t border-border/60">
-                                            <span className="text-primary text-sm font-semibold uppercase tracking-widest">{s.price}</span>
+                                            <span className="text-primary text-sm font-semibold uppercase tracking-widest">₹{s?.price}</span>
                                             <span className="text-xs uppercase tracking-widest text-muted-foreground group-hover:text-primary flex items-center gap-1 transition-smooth">
                                                 Details <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-smooth" />
                                             </span>
@@ -119,16 +130,16 @@ function Services() {
                     <h2 className="font-display text-4xl md:text-6xl mb-12">Add-ons</h2>
                     <div className="grid sm:grid-cols-2 gap-x-12 gap-y-6">
                         {[
-                            ["Headlight Restoration", "$120"],
-                            ["Engine Bay Detail", "$150"],
-                            ["Pet Hair Removal", "$80+"],
-                            ["Odor Bomb / Ozone", "$95"],
-                            ["Trim Restoration", "$140"],
-                            ["Convertible Top Treatment", "$180"],
-                            ["Chrome Polishing", "$110"],
-                            ["Overspray Removal", "$220+"],
-                            ["Water Spot Removal", "$160"],
-                            ["Carpet Shampoo & Extraction", "$130"],
+                            ["Headlight Restoration", "₹120"],
+                            ["Engine Bay Detail", "₹150"],
+                            ["Pet Hair Removal", "₹80+"],
+                            ["Odor Bomb / Ozone", "₹95"],
+                            ["Trim Restoration", "₹140"],
+                            ["Convertible Top Treatment", "₹180"],
+                            ["Chrome Polishing", "₹110"],
+                            ["Overspray Removal", "₹220+"],
+                            ["Water Spot Removal", "₹160"],
+                            ["Carpet Shampoo & Extraction", "₹130"],
                         ].map(([n, p]) => (
                             <div key={n} className="flex justify-between border-b border-border/50 py-4">
                                 <span>{n}</span>

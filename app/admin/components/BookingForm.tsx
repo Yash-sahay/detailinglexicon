@@ -1,92 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import { cn } from "@/app/components/lib/utils";
+import { getInspectionTypes } from "@/app/redux/features/inspection/inspectionThunk";
+import { getServices } from "@/app/redux/features/service/serviceThunk";
+import { useAppDispatch, useAppSelector } from "@/app/redux/hooks";
+import { CarFront, CheckCheckIcon, LucideCheckSquare, SearchIcon, SparklesIcon, Square, User2 } from "lucide-react";
+import React, { useEffect, useState } from "react";
 
 const BookingForm = ({ onClose }: any) => {
     const [bookingStep, setBookingStep] = useState(1);
+    const dispatch = useAppDispatch();
+    const inspectionList = useAppSelector(state => state.inspection.inspectionList)
+    const serviceList = useAppSelector(state => state.service.serviceList)
+    const [selectedIds, setSelectedIds] = useState<any>([])
 
-    const inspectionItems = [
-        {
-            key: "frontBumperDamage",
-            label: "Front Bumper",
-            icon: "🚘",
-        },
-        {
-            key: "rearBumperDamage",
-            label: "Rear Bumper",
-            icon: "🚗",
-        },
-        {
-            key: "leftDoorDamage",
-            label: "Left Door",
-            icon: "🚪",
-        },
-        {
-            key: "rightDoorDamage",
-            label: "Right Door",
-            icon: "🚪",
-        },
-        {
-            key: "leftHeadlightDamage",
-            label: "Left Headlight",
-            icon: "💡",
-        },
-        {
-            key: "rightHeadlightDamage",
-            label: "Right Headlight",
-            icon: "💡",
-        },
-        {
-            key: "hoodDent",
-            label: "Hood Dent",
-            icon: "🛞",
-        },
-        {
-            key: "roofDamage",
-            label: "Roof Damage",
-            icon: "⬛",
-        },
-        {
-            key: "windshieldCrack",
-            label: "Windshield Crack",
-            icon: "🪟",
-        },
-        {
-            key: "trunkDamage",
-            label: "Trunk Damage",
-            icon: "📦",
-        },
-        {
-            key: "leftMirrorDamage",
-            label: "Left Mirror",
-            icon: "🪞",
-        },
-        {
-            key: "rightMirrorDamage",
-            label: "Right Mirror",
-            icon: "🪞",
-        },
-        {
-            key: "alloyScratch",
-            label: "Alloy Scratches",
-            icon: "⚙️",
-        },
-        {
-            key: "tireDamage",
-            label: "Tire Damage",
-            icon: "🛞",
-        },
-        {
-            key: "paintSwirls",
-            label: "Paint Swirls",
-            icon: "✨",
-        },
-        {
-            key: "interiorDamage",
-            label: "Interior Damage",
-            icon: "🪑",
-        },
-    ];
+    useEffect(() => {
+        if (bookingStep == 3) {
+            dispatch(getInspectionTypes());
+        }
+        if(bookingStep == 2){
+            dispatch(getServices());
+        }
+    }, [bookingStep]);
+
+
 
     return (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center">
@@ -175,22 +112,22 @@ const BookingForm = ({ onClose }: any) => {
                                 {
                                     step: 1,
                                     title: "Customer",
-                                    icon: "👤",
+                                    icon: <User2/>,
                                 },
                                 {
                                     step: 2,
                                     title: "Vehicle",
-                                    icon: "🚘",
+                                    icon: <CarFront/>,
                                 },
                                 {
                                     step: 3,
                                     title: "Inspection",
-                                    icon: "🔍",
+                                    icon: <SearchIcon/>,
                                 },
                                 {
                                     step: 4,
                                     title: "Confirm",
-                                    icon: "✅",
+                                    icon: <CheckCheckIcon/>,
                                 },
                             ].map((item, index) => {
                                 const active = bookingStep === item.step;
@@ -341,10 +278,14 @@ const BookingForm = ({ onClose }: any) => {
                                 </label>
 
                                 <select className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 outline-none focus:border-violet-500">
-                                    <option>Ceramic Coating</option>
+                                    {/* <option>Ceramic Coating</option>
                                     <option>Paint Correction</option>
                                     <option>PPF Installation</option>
-                                    <option>Interior Detailing</option>
+                                    <option>Interior Detailing</option> */}
+                                    <option value={""}>{"Select"}</option>
+                                    {serviceList?.map((item: any) => {
+                                        return <option value={item?.id}>{item?.name || "N/a"}</option>
+                                    })}
                                 </select>
                             </div>
                         </div>
@@ -374,7 +315,7 @@ const BookingForm = ({ onClose }: any) => {
                                 <div className="flex flex-col items-center">
                                     <div className="text-center">
                                         <div className="mt-3 text-5xl sm:text-7xl">
-                                            🚘
+                                            <SparklesIcon/>
                                         </div>
                                     </div>
 
@@ -389,24 +330,31 @@ const BookingForm = ({ onClose }: any) => {
                                         xl:grid-cols-4
                                         "
                                     >
-                                        {inspectionItems.map((item) => (
+                                        {inspectionList.map((item: any) => (
                                             <label
-                                                key={item.key}
-                                                className="
-                                                group flex cursor-pointer items-center gap-4
-                                                rounded-2xl border border-white/10
-                                                bg-white/5 p-4 transition-all
-                                                hover:border-violet-500/40
-                                                hover:bg-violet-600/10
-                                                "
+                                                style={{ userSelect: 'none' }}
+                                                onClick={() => {
+                                                    setSelectedIds((prev: any[]) => {
+                                                        const exists = prev.includes(item?.id);
+
+                                                        if (exists) {
+                                                            return prev.filter(id => id !== item?.id); // uncheck
+                                                        } else {
+                                                            return [...prev, item?.id]; // check
+                                                        }
+                                                    });
+                                                }}
+                                                key={item?.id}
+                                                className={cn("group flex cursor-pointer items-center gap-4 rounded-2xl border border-white/10  bg-white/5 p-4 transition-all",
+                                                    selectedIds?.includes(item?.id) ? "border-violet-500/40 bg-violet-600/10" : "")}
                                             >
                                                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black/40 text-2xl">
-                                                    {item.icon}
+                                                    {item?.icon}
                                                 </div>
 
                                                 <div className="flex-1">
                                                     <p className="font-medium">
-                                                        {item.label}
+                                                        {item.name}
                                                     </p>
 
                                                     <p className="text-xs text-zinc-500">
@@ -414,10 +362,17 @@ const BookingForm = ({ onClose }: any) => {
                                                     </p>
                                                 </div>
 
-                                                <input
+                                                {/* <input
                                                     type="checkbox"
+                                                    disabled
+                                                    checked={selectedIds?.includes(item?.id)}
                                                     className="h-5 w-5 accent-violet-600"
-                                                />
+                                                /> */}
+                                                {selectedIds?.includes(item?.id) ? (
+                                                    <LucideCheckSquare color={"#a684ff"} />
+                                                ) : (
+                                                    <Square />
+                                                )}
                                             </label>
                                         ))}
                                     </div>
@@ -462,7 +417,7 @@ const BookingForm = ({ onClose }: any) => {
                                     >
                                         <div className="flex items-center gap-3">
                                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20">
-                                                ✅
+                                                <CheckCheckIcon/>
                                             </div>
 
                                             <div>
@@ -591,7 +546,7 @@ const BookingForm = ({ onClose }: any) => {
                         )}
                     </div>
                 </div>
-                
+
             </div>
         </div>
     );

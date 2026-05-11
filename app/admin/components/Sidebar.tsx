@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useAppSelector } from "@/app/redux/hooks";
 
-const navigation = [
+const navigationSuperAdmin = [
     { name: "Dashboard", href: "/admin/dashboard" },
     { name: "Bookings", href: "/admin/bookings" },
     { name: "Customers", href: "/admin/customers" },
@@ -16,7 +17,37 @@ const navigation = [
     { name: "Settings", href: "/admin/settings" },
 ];
 
+const navigationManager = [
+    { name: "Bookings", href: "/admin/bookings" },
+    { name: "Customers", href: "/admin/customers" },
+    { name: "Services", href: "/admin/services" },
+    { name: "Analytics", href: "/admin/analytics" },
+    { name: "Employees", href: "/admin/employees" },
+];
+
+const navigationEmployee = [
+    { name: "Bookings", href: "/admin/bookings" },
+    { name: "Services", href: "/admin/services" },
+    { name: "Analytics", href: "/admin/analytics" },
+    { name: "Employees", href: "/admin/employees" },
+];
+
+const getSidebarByrole = (rolename: string) => {
+    switch (rolename) {
+        case "superadmin":
+            return navigationSuperAdmin
+        case "manager":
+            return navigationManager
+        case "employee":
+            return navigationEmployee
+    
+        default: 
+            return []
+    }
+}
+
 export default function Sidebar() {
+    const user = useAppSelector((state: any) => state.auth.user);
     const pathname = usePathname();
     const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -114,7 +145,7 @@ export default function Sidebar() {
 
                     {/* NAVIGATION */}
                     <nav className="space-y-3">
-                        {navigation.map((item) => (
+                        {getSidebarByrole(user?.role)?.map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
