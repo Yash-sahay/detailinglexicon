@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+  // baseURL: "http://localhost:5000/api", // Local
+  baseURL: "https://detailinglexicon-backend.vercel.app/api", // Local
   headers: {
     "Content-Type": "application/json",
   },
