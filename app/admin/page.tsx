@@ -21,7 +21,7 @@ const page = () => {
       if(user?.role == "superadmin"){
         return router.replace("/admin/dashboard");
       }else {
-        return router.replace("/admin/booking");
+        return router.replace("/admin/bookings");
       }
     }
   }, [token])
