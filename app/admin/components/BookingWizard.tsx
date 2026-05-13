@@ -1,38 +1,19 @@
 "use client"
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BookingForm from "./BookingForm";
+import { useAppDispatch, useAppSelector } from "@/app/redux/hooks";
+import { getBooking } from "@/app/redux/features/bookings/bookingsThunk";
 
-
-const bookings = [
-    {
-        customer: 'Michael Turner',
-        service: 'Ceramic Coating',
-        vehicle: 'BMW M4',
-        date: 'Today • 10:30 AM',
-        status: 'In Progress',
-        amount: '$680',
-    },
-    {
-        customer: 'Daniel Reed',
-        service: 'Paint Correction',
-        vehicle: 'Tesla Model S',
-        date: 'Today • 1:00 PM',
-        status: 'Completed',
-        amount: '$920',
-    },
-    {
-        customer: 'Emma Brooks',
-        service: 'PPF Installation',
-        vehicle: 'Porsche 911',
-        date: 'Tomorrow • 9:00 AM',
-        status: 'Scheduled',
-        amount: '$1,850',
-    },
-];
 
 export default function BookingWizard() {
     const [showBookingForm, setShowBookingForm] = useState(false);
+    const { bookingsList, bookingsCount } = useAppSelector(state => state.bookings)
+    const dispatch = useAppDispatch()
+
+    useEffect(() => {
+        dispatch(getBooking())
+    }, [dispatch])
 
 
     return (
@@ -62,6 +43,7 @@ export default function BookingWizard() {
                         <tr>
                             <th className="py-4">Customer</th>
                             <th>Vehicle</th>
+                            <th>Vehicle Number</th>
                             <th>Service</th>
                             <th>Date</th>
                             <th>Status</th>
@@ -70,27 +52,35 @@ export default function BookingWizard() {
                     </thead>
 
                     <tbody>
-                        {bookings.map((booking) => (
+                        {bookingsList?.map((booking: any) => (
                             <tr
-                                key={booking.customer}
+                                key={booking?.id}
                                 className="border-b border-white/5"
                             >
                                 <td className="py-5 font-medium">
-                                    {booking.customer}
+                                    {booking?.customer_name}
                                 </td>
 
-                                <td>{booking.vehicle}</td>
-                                <td>{booking.service}</td>
-                                <td>{booking.date}</td>
+                                <td>{booking?.vehicle_brand + ", " + booking?.vehicle_model}</td>
+                                <td>{booking?.vehicle_number}</td>
+                                <td>{booking?.service_name}</td>
+                                <td>{booking?.created_at}</td>
 
                                 <td>
-                                    <span className="rounded-full bg-violet-600/20 px-3 py-1 text-xs text-violet-300">
-                                        {booking.status}
+                                    <span
+                                        className={`rounded-full px-3 py-1 capitalize text-xs font-semibold ${booking?.status == 'completed'
+                                            ? 'bg-emerald-500/20 text-emerald-300'
+                                            : booking.status == 'pending'
+                                                ? 'bg-yellow-500/20 text-yellow-300'
+                                                : 'bg-blue-500/20 text-blue-300'
+                                            }`}
+                                    >
+                                        {booking?.status}
                                     </span>
                                 </td>
 
                                 <td className="font-semibold text-violet-300">
-                                    {booking.amount}
+                                    ₹{booking?.amount || 0}
                                 </td>
                             </tr>
                         ))}
@@ -100,8 +90,8 @@ export default function BookingWizard() {
 
             {showBookingForm && (
                 <BookingForm
-                onClose={() => setShowBookingForm(false)}
-               />
+                    onClose={() => setShowBookingForm(false)}
+                />
             )}
         </div>
     )

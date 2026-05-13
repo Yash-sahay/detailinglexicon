@@ -1,11 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { loginUser, registerUser, getProfile } from "./authThunk";
+import { loginUser, registerUser, getProfile, getCustomers } from "./authThunk";
 
 const initialState = {
   user: null,
   token: null,
   loading: false,
   error: null,
+  customers: []
 };
 
 const authSlice = createSlice({
@@ -35,6 +36,7 @@ const authSlice = createSlice({
         state.error = action.payload as any;
       })
 
+      builder
       .addCase(loginUser.pending, (state) => {
         state.loading = true;
       })
@@ -50,9 +52,24 @@ const authSlice = createSlice({
         state.error = action.payload as any;
       })
 
-      .addCase(getProfile.fulfilled, (state, action) => {
-        state.user = action.payload;
-      });
+      builder
+      .addCase(getCustomers.pending, (state) => {
+        state.loading = true;
+      })
+
+      .addCase(getCustomers.fulfilled, (state, action) => {
+        state.loading = false;
+        state.customers = action?.payload?.data || {};
+      })
+
+      .addCase(getCustomers.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload as any;
+      })
+
+      // .addCase(getProfile.fulfilled, (state, action) => {
+      //   state.user = action.payload;
+      // });
   },
 });
 

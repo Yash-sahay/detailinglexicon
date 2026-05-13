@@ -5,6 +5,7 @@ import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import authSlice from "./features/auth/authSlice";
 import inspectionSlice from "./features/inspection/inspectionSlice";
 import serviceSlice from "./features/service/serviceSlice";
+import bookingsSlice from "./features/bookings/bookingsSlice";
 
 import storage from "redux-persist/lib/storage";
 
@@ -26,6 +27,7 @@ const rootReducer = combineReducers({
   auth: authSlice,
   inspection: inspectionSlice,
   service: serviceSlice,
+  bookings: bookingsSlice,
 });
 
 

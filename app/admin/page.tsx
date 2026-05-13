@@ -24,7 +24,7 @@ const page = () => {
         return router.replace("/admin/bookings");
       }
     }
-  }, [token])
+  }, [token, user?.role])
   
   return <AdminLoginPage />
 
@@ -61,7 +61,6 @@ export function AdminLoginPage() {
 
   return (
     <>
-      <Toaster />
       <div className="min-h-screen bg-black text-white flex items-center justify-center px-4 relative overflow-hidden">
 
         {/* Background Glow */}

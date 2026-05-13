@@ -14,3 +14,8 @@ export const getProfileAPI = async () => {
   const response = await api.get("/auth/profile");
   return response.data;
 };
+
+export const getCustomersAPI = async () => {
+  const response = await api.get("/auth/get_customers");
+  return response.data;
+};

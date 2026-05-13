@@ -4,6 +4,7 @@ import "./globals.css";
 import { Provider } from "react-redux";
 import { store } from "./redux/store";
 import Providers from "./redux/Providers";
+import { Toaster } from "sonner";
 
 
 const geistSans = Geist({
@@ -34,6 +35,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Providers>
           {children}
+          <Toaster
+            richColors
+            position="bottom-right"
+          />
         </Providers>
       </body>
     </html>

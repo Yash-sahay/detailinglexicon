@@ -3,6 +3,7 @@ import {
   registerUserAPI,
   loginUserAPI,
   getProfileAPI,
+  getCustomersAPI,
 } from "./authService";
 
 export const registerUser = createAsyncThunk(
@@ -36,6 +37,17 @@ export const getProfile = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       return await getProfileAPI();
+    } catch (error: any) {
+      return thunkAPI.rejectWithValue(error.response.data);
+    }
+  }
+);
+
+export const getCustomers = createAsyncThunk(
+  "auth/getCustomers",
+  async (_, thunkAPI) => {
+    try {
+      return await getCustomersAPI();
     } catch (error: any) {
       return thunkAPI.rejectWithValue(error.response.data);
     }

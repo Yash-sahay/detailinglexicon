@@ -9,7 +9,6 @@ function Contact() {
   const [sent, setSent] = useState(false);
   return (
     <SiteLayout>
-      <Toaster />
       <section className="pt-24 pb-12 px-6 bg-gradient-hero">
         <div className="mx-auto max-w-7xl">
           <span className="text-xs uppercase tracking-widest text-primary">Reserve</span>

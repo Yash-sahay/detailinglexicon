@@ -1,6 +1,5 @@
 "use client";
 
-import { Toaster } from "@/app/components/ui/sonner";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import { useRouter } from "next/navigation";
@@ -23,7 +22,6 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen bg-black text-white flex">
       <Sidebar />
-      <Toaster />
 
       <main className="flex-1 
                       overflow-x-hidden
